@@ -33,4 +33,7 @@ cmake-build-release/
 *.exe
 *.out
 
+!lib/*.dylib
+!lib/*.so
+
 .cache/
