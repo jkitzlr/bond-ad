@@ -5,7 +5,6 @@
 #include "bond.hpp"
 #include "bondpricer.hpp"
 
-double wrapper(const BondPricer &, Bond &, double);
 void price_inner(const BondPricer &, Bond &, double, double &);
 
 double BondPricer::price_from_yield(Bond &bond, double y) const {
@@ -15,9 +14,14 @@ double BondPricer::price_from_yield(Bond &bond, double y) const {
 }
 
 double BondPricer::mod_dur(Bond &bond, double y) const {
-    double price = price_from_yield(bond, y);
-    auto dpdy = __enzyme_autodiff<double>((void *)wrapper, enzyme_const, this,
-                                          enzyme_const, &bond, y);
+    // Differentiate price_inner directly: the primal pass fills `price`
+    // through the duplicated out-argument (shadow seeded to 1.0), so the
+    // pricing loop runs only once for both price and dP/dy.
+    double price{0.0};
+    double d_price{1.0};
+    auto dpdy = __enzyme_autodiff<double>(
+        (void *)price_inner, enzyme_const, this, enzyme_const, &bond, y,
+        enzyme_dup, &price, &d_price);
     return -dpdy / price;
 }
 
@@ -27,8 +31,4 @@ void price_inner(const BondPricer &pricer, Bond &bond, double y, double &out) {
         pv += std::exp(-y * bond.ts[i]) * bond.amt[i];
     }
     out = pv;
-}
-
-double wrapper(const BondPricer &pricer, Bond &bond, double y) {
-    return pricer.price_from_yield(bond, y);
 }
