@@ -1,0 +1,5 @@
+CompileFlags:
+  Add: [-I/opt/homebrew/Cellar/boost/1.90.0/include]
+
+Documentation:
+  CommentFormat: Doxygen

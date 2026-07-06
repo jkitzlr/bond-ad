@@ -1,0 +1,36 @@
+# Cache and build system files
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+Testing/
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+
+# Package manager tracking
+_deps/
+
+# Local/User specific configuration (Never commit user presets)
+CMakeUserPresets.json
+CMakeLists.txt.user
+
+# Common build directories (adjust names to match your workflow)
+build/
+out/
+cmake-build-debug/
+cmake-build-release/
+
+# Precompiled Headers / Libraries / Executables
+*.gch
+*.pch
+*.so
+*.dylib
+*.dll
+*.a
+*.lib
+*.exe
+*.out
+
+.cache/
