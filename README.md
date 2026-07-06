@@ -1,5 +1,5 @@
 # Bond AD
 
-Simple bond pricer implemented with algorithmic differentiation.
+Simple bond pricer with analytics implemented implemented with algorithmic differentiation.
 
 For research/experimentation.
